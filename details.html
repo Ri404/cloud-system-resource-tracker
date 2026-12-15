@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resource Details — Cloud Resource Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/custom.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex">
+  <div id="sidebar-mount"></div>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-white border-b border-slate-200 px-5 py-4 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <button type="button"
+                onclick="toggleSidebar(true)"
+                class="lg:hidden px-2.5 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100"
+                aria-label="Open menu">☰</button>
+        <div>
+          <h1 class="text-lg font-bold text-slate-900">Resource Details</h1>
+          <p class="text-xs text-slate-500">Specifications, quick status controls, and event history</p>
+        </div>
+      </div>
+
+      <a href="resources.html"
+         class="px-3.5 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 text-sm font-medium shrink-0">
+        ← Back to Resources
+      </a>
+    </header>
+
+    <main id="details-content" class="p-5 space-y-6 max-w-5xl w-full mx-auto"></main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/details.js"></script>
+</body>
+</html>

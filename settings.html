@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — Cloud Resource Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/custom.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex">
+  <div id="sidebar-mount"></div>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-white border-b border-slate-200 px-5 py-4 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <button type="button"
+                onclick="toggleSidebar(true)"
+                class="lg:hidden px-2.5 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100"
+                aria-label="Open menu">☰</button>
+        <div>
+          <h1 class="text-lg font-bold text-slate-900">Settings & Data Management</h1>
+          <p class="text-xs text-slate-500">Export backups, import snapshots, or reset demo state</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="p-5 space-y-6 max-w-4xl w-full mx-auto">
+      <section class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs">
+        <h2 class="text-base font-bold text-slate-900">Current LocalStorage Summary</h2>
+        <p class="text-xs text-slate-500 mt-1">All changes are stored locally in your browser without external backend dependencies.</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+          <div class="p-4 rounded-lg bg-slate-50 border border-slate-200">
+            <div class="text-xs text-slate-500">Stored Resources</div>
+            <div id="settings-res-count" class="text-2xl font-bold text-slate-900 mt-1">0</div>
+          </div>
+          <div class="p-4 rounded-lg bg-slate-50 border border-slate-200">
+            <div class="text-xs text-slate-500">Stored Log Entries</div>
+            <div id="settings-log-count" class="text-2xl font-bold text-slate-900 mt-1">0</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs space-y-4">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Backup & Restore</h2>
+          <p class="text-xs text-slate-500 mt-1">Download a JSON snapshot of your current resources and logs, or restore from an existing file.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button"
+                  onclick="handleExportJson()"
+                  class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-sm font-medium transition">
+            Export Data (JSON)
+          </button>
+
+          <label for="import-json-input"
+                 class="px-4 py-2 rounded-lg border border-slate-300 hover:bg-slate-100 text-slate-700 text-sm font-medium cursor-pointer transition">
+            Import Data (JSON)
+          </label>
+          <input id="import-json-input" type="file" accept="application/json" class="hidden" />
+        </div>
+      </section>
+
+      <section class="bg-white p-5 rounded-xl border border-rose-200 shadow-xs space-y-3">
+        <div>
+          <h2 class="text-base font-bold text-rose-700">Reset Demo Environment</h2>
+          <p class="text-xs text-slate-600 mt-1">Restore the default 8 cloud resources and initial alerts. Any custom additions or edits will be replaced.</p>
+        </div>
+
+        <button type="button"
+                onclick="handleResetDemo()"
+                class="px-4 py-2 rounded-lg border border-rose-300 bg-rose-50 hover:bg-rose-100 text-rose-700 text-sm font-medium transition">
+          Reset to Default Demo Data
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>
