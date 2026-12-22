@@ -1,7 +1,6 @@
 # Cloud & System Resource Tracker
 
 A multi-page web dashboard built with **HTML5**, **Tailwind CSS**, and **Vanilla JavaScript** (`localStorage`) to monitor cloud and system resources, track active warnings and audit events, and manage backup snapshots.
-https://ri404.github.io/cloud-system-resource-tracker/
 
 🔗 **Live Demo:**https://ri404.github.io/cloud-system-resource-tracker/
 
